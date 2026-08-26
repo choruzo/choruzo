@@ -19,7 +19,7 @@
 
 - 🔧 Administrador de sistemas en **Indra**, trabajando en el proyecto satelital **Galileo** (subproyectos TTCF y ULS)
 - 🖥️ Mi día a día: **VMware vSphere/ESXi**, Linux (**RHEL, SUSE, Ubuntu**)
-- 🤖 A partir de esa base construyo despliegues de **IA aplicada en producción**, no proyectos de juguete
+- 🤖 A partir de esa base construyo despliegues de **IA aplicada en producción**
 - 📍 Madrid, España
 - 🎓 Cursando una especialización en IA y Big Data (iLERNA, ~600h) para credencial oficial
 

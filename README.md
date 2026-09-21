@@ -1,7 +1,8 @@
-<h1 align="center">¡Hola! Soy Javi 👋</h1>
+<h1 align="center">Javi Martín 👋</h1>
 
 <p align="center">
-  Sysadmin de infraestructura virtualizada (VMware) construyendo sistemas de IA aplicada en producción
+  <strong>Systems & AI Infrastructure</strong><br/>
+  Linux · VMware · Local LLM Serving · Agents · MLOps · Observability
 </p>
 
 <p align="center">
@@ -17,93 +18,129 @@
 
 ### 🧭 Sobre mí
 
-- 🔧 Administrador de sistemas en **Indra**, trabajando en el proyecto satelital **Galileo** (subproyectos TTCF y ULS)
-- 🖥️ Mi día a día: **VMware vSphere/ESXi**, Linux (**RHEL, SUSE, Ubuntu**)
-- 🤖 A partir de esa base construyo despliegues de **IA aplicada en producción**
-- 📍 Madrid, España
-- 🎓 Cursando una especialización en IA y Big Data (iLERNA, ~600h) para credencial oficial
+- 🔧 Administrador de sistemas en **Indra**, trabajando en el proyecto satelital **Galileo**.
+- 🖥️ Base técnica en **Linux (RHEL, SUSE, Ubuntu)**, **VMware vSphere/ESXi**, automatización y observabilidad.
+- 🤖 Construyo sistemas de **IA aplicada**, especialmente alrededor de agentes, RAG, serving de LLMs locales e infraestructura para inferencia.
+- ⚙️ Me interesa especialmente la intersección entre **sistemas e IA**: rendimiento, fiabilidad, observabilidad, consumo y operación en producción.
+- 🎓 Cursando una especialización en **Inteligencia Artificial y Big Data**.
+- 📍 Madrid, España.
+- 💼 Interesado en conversar sobre roles de **AI Infrastructure, AI Platform, MLOps, LLM Inference** y **Systems Engineering aplicado a IA**.
 
 ---
 
 ### 🚀 Proyectos destacados
 
-**[vCenter-Agent](https://github.com/choruzo)** — *proyecto insignia*
-Plataforma multi-agente en producción para gestión de infraestructura VMware.
-`32 herramientas MCP vía pyVmomi` · `RAG v2.4 (ChromaDB + BM25 híbrido)` · `188+ tests automatizados` · `interfaz web con SSE + auth bcrypt` · corre sobre una NVIDIA L4 24GB.
+#### 🧠 [Stratum CLI](https://github.com/choruzo/CLI)
 
-**[Stratum CLI](https://github.com/choruzo/CLI)**
-Agente de línea de comandos extensible, provider-agnostic y local-first, construido sobre un loop **ReAct** con **plan-and-execute** y arquitectura **multi-agente**.
-`delegate_task` a subagentes en contexto aislado · `memoria en 3 capas` (STRATUM.md + decision store + índice semántico sqlite-vec) · `MCP client` propio · `provider router` con fallback automático · compatible con Ollama, llama.cpp, vLLM, LiteLLM y OpenAI.
+Agente de terminal **local-first y provider-agnostic** construido sobre un loop ReAct, con planificación y arquitectura multi-agente.
 
-**memoria-agentes**
-Sistema de memoria con autoaprendizaje para agentes IA: grafo de conocimiento en **Neo4j** + búsqueda vectorial en **ChromaDB** + retrieval híbrido (vector search + BM25 + grafo + filtro temporal, fusionado con RRF), con aislamiento multi-tenant por `bank_id`.
-Extrae entidades y relaciones tipadas con LLM local (llama.cpp/Ollama + Instructor) a partir de texto, documentos, audio e imagen. Incluye tareas de aprendizaje autónomo (consolidación, reflexión, detección de conflictos, Deep Research local) y memoria procedural versionada (DRAFT/ACTIVE/DEPRECATED/QUARANTINED). API en FastAPI + UI de inspección en Streamlit.
+`ReAct + streaming` · `plan-and-execute` · `subagentes aislados` · `MCP client` · `memoria en 3 capas` · `SSH nativo` · `provider router con fallback` · `auditoría`
 
-**Antares — Asistente de Voz Local Distribuido** *(privado)*
-Asistente de voz que corre **completamente en hardware propio**, sin APIs en la nube. Arquitectura multi-nodo: satélites de captura de audio (Raspberry Pi 4 + reSpeaker XVF3800), un Hub Central (FastAPI + LangGraph + Rasa NLU) y una máquina GPU dedicada (LFM2.5-8B-A1B vía llama.cpp ROCm/HIP).
-Pieza central: un **router determinista pre-LLM** que decide entre *fast path* (intent único, `classify_intent → select_tools → invoke_llm`, objetivo P50 < 1.5s) y *agent path* (loop ReAct acotado con presupuesto de rondas/tool-calls y confirmación por voz) — evita meter las 28 herramientas disponibles en cada prompt mediante auto-descubrimiento por grupos.
-
-**LiteLLM Proxy en producción**
-Stack de proxy LiteLLM en un entorno empresarial air-gapped, sirviendo Qwen3.6-35B-A3B (llama.cpp) y Gemma4-26B (Ollama), con persistencia PostgreSQL, métricas Prometheus y gestión systemd.
+Compatible con **Ollama, llama.cpp, vLLM, LiteLLM y APIs OpenAI-compatible**. Incluye ejecución remota sobre SSH con verificación de host keys y un cliente desktop en desarrollo basado en **Tauri v2 + sidecar autónomo**.
 
 ---
 
-### 🔬 Homelab (modo cacharreo)
+#### 🖥️ [vCenter Agent System](https://github.com/choruzo/Proyectos/tree/main/vCenter-Agent)
 
-Mi banco de pruebas para todo lo de inferencia local y experimentación:
+Plataforma de IA para operaciones sobre **VMware vCenter** y consulta de documentación técnica.
 
-**GPUs**
-- 🎮 NVIDIA L4 24GB — motor principal de vCenter-Agent (RAG + modelo de servicio)
-- 🎮 AMD Radeon AI PRO R9700 32GB (RDNA4/gfx1201) — ampliación para inferencia local, evaluando backends Vulkan vs ROCm
-- 🎮 Intel Arc Pro B50 16GB (SYCL) — pruebas con modelos MoE pequeños
+`LangGraph` · `MCP + pyVmomi` · `RAG híbrido ChromaDB + BM25` · `SSE streaming` · `RBAC + auditoría` · `ML predictivo` · `reporting operacional`
 
-**Servicios corriendo en paralelo (llama.cpp vía systemd, agrupados en `llama-models.target`)**
-- `llama-extraction` — Qwen3-14B
-- `llama-reflection` — Qwen3.5-9B
-- `lfm25` — LFM2.5 2.6B Q8
+Combina agentes persistentes, ejecución controlada de herramientas, recuperación documental híbrida, monitorización y generación automática de informes.
 
-**En qué ando metido últimamente**
-- Gestión fina del presupuesto de VRAM para hacer convivir varios servicios (Qwen3.6-35B-A3B-UD-Q4_K_XL, whisper-server, LFM2.5) en una misma máquina
-- Evaluando *speculative decoding* (DSpark, DFlash) para acelerar inferencia
-- Investigando patrones de orquestación multi-modelo
-- Comprobado en la práctica: modelos MoE grandes tipo gpt-oss-20b no corren en SYCL por límites de asignación en buffer único
-- Migración planeada del equipo de inferencia: de un Ryzen 4 núcleos / 8GB DDR4 a una config con Ryzen 9 9900X + placa ASRock X870 Taichi Creator + R9700 como GPU principal + Arc Pro B50 como secundaria
+---
 
-**Asistente de voz (Antares)**
-Ver detalle completo arriba, en Proyectos destacados. Corre sobre satélites RPi4 + Hub Central + la máquina GPU de este apartado.
+#### 🧪 [Qwen Docker/Kubernetes Fine-Tuning](https://github.com/choruzo/qwen_exp_docker_kubr)
+
+Pipeline reproducible para especializar **Qwen3.5-4B** en Docker y Kubernetes.
+
+`ETL` · `deduplicación exacta + semántica` · `control de leakage` · `QLoRA` · `GGUF` · `benchmarking` · `CUDA + ROCm`
+
+Incluye extracción y validación de datos, generación sintética controlada, trazabilidad por hashes, entrenamiento, exportación y comparación reproducible entre modelo base y modelos ajustados.
+
+---
+
+#### 🔌 [Hummer H-200 Linux](https://github.com/choruzo/hummer-h200-linux)
+
+Implementación Linux para controlar la pantalla LCD del disipador **NOX Hummer H-200**, desarrollada mediante ingeniería inversa del protocolo USB HID.
+
+`Python` · `USB HID` · `hwmon` · `udev` · `systemd` · `CI/CD` · `~90 tests sin hardware`
+
+El daemon obtiene métricas reales de CPU/GPU desde Linux, gestiona reconexiones USB y dispone de empaquetado, instalación y pruebas automatizadas.
+
+---
+
+### 🧩 Otros proyectos
+
+**[Teams Transcript](https://github.com/choruzo/teams_transcript)**  
+Pipeline local de inteligencia de reuniones: captura WASAPI, **Whisper**, diarización, perfiles de voz, resumen mediante LLM local y seguimiento histórico de acciones, bloqueos y decisiones.
+
+**[Portfolio técnico](https://github.com/choruzo/Proyectos)**  
+Documentación de proyectos de automatización de infraestructura, RAG, agentes, asistentes de voz, VMware y CI/CD.
+
+**memoria-agentes** *(privado)*  
+Memoria persistente para agentes con **Neo4j + ChromaDB**, retrieval híbrido, RRF, memoria procedural versionada y extracción de entidades/relaciones mediante LLM local.
+
+**Antares — asistente de voz local distribuido** *(privado)*  
+Arquitectura multi-nodo con Raspberry Pi, reSpeaker XVF3800, FastAPI, LangGraph, Rasa NLU, Whisper y LLM local. Usa routing determinista pre-LLM para separar un *fast path* de un flujo agéntico acotado.
+
+**LiteLLM Proxy**  
+Gateway para modelos locales con persistencia PostgreSQL, métricas Prometheus y gestión mediante systemd en entornos aislados.
+
+---
+
+### 🔬 Inference Lab
+
+Trabajo habitualmente con distintos backends y aceleradores para entender no solo cuánto rinde un modelo, sino **cómo se comporta operativamente**.
+
+| Acelerador | Uso principal |
+|---|---|
+| **AMD Radeon AI PRO R9700 32 GB** | ROCm/HIP, SGLang, llama.cpp, benchmarks de throughput, potencia y temperatura |
+| **NVIDIA L4 24 GB** | Serving de modelos, RAG y cargas de servicio |
+| **Intel Arc Pro B50 16 GB** | SYCL/oneAPI y experimentación con inferencia local |
+
+Actualmente estoy experimentando con:
+
+- ⚡ **eficiencia de inferencia**: tokens/s, TTFT, potencia, temperaturas y rendimiento por vatio;
+- 🚀 serving con **SGLang, llama.cpp y LiteLLM**;
+- 🧩 orquestación multi-modelo y gestión del presupuesto de VRAM;
+- 🏎️ *speculative decoding* y técnicas para reducir latencia;
+- 📊 observabilidad de servicios de IA mediante **Prometheus/Grafana**.
 
 ---
 
 ### 🛠️ Stack
 
-**Infraestructura**
+**Infraestructura & Systems**
+
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![VMware](https://img.shields.io/badge/VMware-607078?style=flat-square&logo=vmware&logoColor=white)
 ![RHEL](https://img.shields.io/badge/RHEL-EE0000?style=flat-square&logo=redhat&logoColor=white)
 ![SUSE](https://img.shields.io/badge/SUSE-0C322C?style=flat-square&logo=suse&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-**IA / ML**
+**AI / LLM Infrastructure**
+
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![llama.cpp](https://img.shields.io/badge/llama.cpp-black?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![ROCm](https://img.shields.io/badge/ROCm-ED1C24?style=flat-square&logo=amd&logoColor=white)
+![llama.cpp](https://img.shields.io/badge/llama.cpp-000000?style=flat-square)
 ![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square)
 ![ChromaDB](https://img.shields.io/badge/ChromaDB-orange?style=flat-square)
 ![Neo4j](https://img.shields.io/badge/Neo4j-008CC1?style=flat-square&logo=neo4j&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![scikit--learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+
+**Observabilidad & Data**
+
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 
 ---
 
-### 📊 Estadísticas
+<p align="center">
+  <i>Me interesa construir sistemas de IA que no solo funcionen en una demo, sino que puedan observarse, medirse, operarse y mantenerse.</i>
+</p>
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=choruzo&show_icons=true&theme=default&hide_border=true" height="165"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=choruzo&layout=compact&hide_border=true" height="165"/>
-</p>
----
- 
-### 📊 Estadísticas
- 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=choruzo&show_icons=true&theme=default&hide_border=true" height="165"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=choruzo&layout=compact&hide_border=true" height="165"/>
-</p>

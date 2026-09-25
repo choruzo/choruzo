@@ -40,6 +40,16 @@ Compatible con **Ollama, llama.cpp, vLLM, LiteLLM y APIs OpenAI-compatible**. In
 
 ---
 
+#### 🎙️ [Antares / Jarvis_V2](https://github.com/choruzo/Jarvis_V2) *(repositorio privado)*
+
+Asistente de voz **local y distribuido**, diseñado para funcionar sobre hardware propio sin depender de APIs cloud. Usa una arquitectura multi-nodo con satélites **Raspberry Pi + reSpeaker XVF3800**, un Hub Central y una máquina GPU dedicada para la inferencia.
+
+`wake word + VAD` · `Whisper STT` · `Piper TTS` · `FastAPI` · `LangGraph` · `Rasa NLU` · `ReAct agent` · `tool discovery` · `Home Assistant` · `Telegram` · `SvelteKit`
+
+Mantiene contexto conversacional, ejecuta herramientas reales bajo guardrails y prepara cada turno mediante routing determinista pre-LLM. Integra **28 herramientas** para meteorología, transporte, recordatorios, inventario doméstico, búsqueda web, hogar conectado y estado del sistema, con discovery y carga dinámica de providers.
+
+El stack de inferencia corre en local sobre **AMD Radeon AI PRO R9700 + ROCm/HIP + llama.cpp**. En benchmarks del agent path se han medido **351 ms de TTFU P50** y **822 ms de latencia total P50**, con degradación controlada, presupuestos de ejecución y recuperación ante errores de herramientas.
+
 #### 🖥️ [vCenter Agent System](https://github.com/choruzo/Proyectos/tree/main/vCenter-Agent)
 
 Plataforma de IA para operaciones sobre **VMware vCenter** y consulta de documentación técnica.
@@ -80,9 +90,6 @@ Documentación de proyectos de automatización de infraestructura, RAG, agentes,
 
 **memoria-agentes** *(privado)*  
 Memoria persistente para agentes con **Neo4j + ChromaDB**, retrieval híbrido, RRF, memoria procedural versionada y extracción de entidades/relaciones mediante LLM local.
-
-**Antares — asistente de voz local distribuido** *(privado)*  
-Arquitectura multi-nodo con Raspberry Pi, reSpeaker XVF3800, FastAPI, LangGraph, Rasa NLU, Whisper y LLM local. Usa routing determinista pre-LLM para separar un *fast path* de un flujo agéntico acotado.
 
 **LiteLLM Proxy**  
 Gateway para modelos locales con persistencia PostgreSQL, métricas Prometheus y gestión mediante systemd en entornos aislados.

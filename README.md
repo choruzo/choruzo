@@ -41,6 +41,23 @@ Focus areas: C++ · HIP/ROCm · SYCL/oneAPI · Quantised GGUF kernels · MoE · 
 
 I work across three GPU ecosystems to evaluate model serving, inference performance, memory use, power and operational reliability.
 
+### Primary inference server
+
+| Component | Hardware |
+|---|---|
+| CPU | AMD Ryzen 9 9900X · 12 cores / 24 threads |
+| Motherboard | ASUS ProArt X870E-Creator WiFi |
+| System memory | 32 GB DDR5-5600 CL46 · 2 × 16 GB Crucial |
+| Primary GPU | AMD Radeon AI PRO R9700 · 32 GB VRAM |
+| Secondary GPU | Intel Arc Pro B50 · 16 GB VRAM |
+| Storage | NVMe and SATA SSDs, plus HDD for bulk storage |
+| Power supply | NOX Hummer GDM · 850 W |
+| Chassis | Endorfy Ventum 200 Air |
+
+I also use an AMD Ryzen 7 7730U mini-PC as a CPU inference and ASR benchmarking node.
+
+### GPU platforms
+
 | Accelerator | Focus |
 |---|---|
 | **AMD Radeon AI PRO R9700 · 32 GB** | RDNA4, HIP/ROCm, Tintero, SGLang, llama.cpp |
